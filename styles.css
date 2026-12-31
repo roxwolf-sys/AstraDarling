@@ -1,0 +1,83 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+}
+
+#fuegos { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  padding: 24px 24px 12vh;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gif {
+  max-width: min(70vw, 320px);
+  max-height: 20vh;
+  object-fit: contain;
+}
+
+h1 {
+  font-size: clamp(1.1rem, 4.5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: #fff;
+  animation: respirar 4s ease-in-out infinite;
+}
+
+/* Cuerpo del mensaje */
+main p:not(#firma) {
+  max-width: 760px;
+  font-size: clamp(.7rem, 2vw, 1rem);
+  line-height: 2;
+  animation: respirar 4s ease-in-out infinite;
+}
+
+/* Firma: mismo estilo, alineada a la izquierda */
+#firma {
+  align-self: flex-start;
+  text-align: left;
+  font-size: clamp(.7rem, 2.8vw, 1.2rem);
+  line-height: 1.8;
+  animation: respirar 4s ease-in-out infinite;
+}
+
+/* Respiración: solo cambian la opacidad y el brillo, sin moverse */
+@keyframes respirar {
+  0%, 100% {
+    opacity: .55;
+    text-shadow: 0 0 .2em rgba(255, 255, 255, .3);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 .5em rgba(255, 255, 255, .8);
+  }
+}
+
+#aviso {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 6vh;
+  font-size: .65rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #ffe14d;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1, main p { animation: none; text-shadow: 0 0 .4em #fff; }
+}
